@@ -1,0 +1,91 @@
+====================================
+DJV DISCORD - INSTALLATION GUIDE
+====================================
+
+STEP 1: CREATE DISCORD BOT
+---------------------------
+1. Go to: https://discord.com/developers/applications
+2. Click "New Application"
+3. Give it a name (e.g., "FiveM Discord Bot")
+4. Go to the "Bot" tab on the left
+5. Click "Add Bot" button
+6. Under "TOKEN" section, click "Reset Token"
+7. Copy the token (KEEP THIS SECRET!)
+8. Enable these intents:
+   - SERVER MEMBERS INTENT (Required)
+   - MESSAGE CONTENT INTENT (Optional)
+9. Click "Save Changes"
+
+STEP 2: CONFIGURE THE RESOURCE
+-------------------------------
+1. Open: djv_discord/config.lua
+2. Replace 'YOUR_BOT_TOKEN_HERE' with your bot token:
+
+   Config.BotToken = 'MTIzNDU2Nzg5MDEyMzQ1Njc4OQ.GaBcDe.FgHiJkLmNoPqRsTuVwXyZ1234567890'
+
+3. Save the file
+
+STEP 3: INSTALL ON SERVER
+--------------------------
+1. Copy the 'djv_discord' folder to your server's resources directory
+2. Open your server.cfg
+3. Add this line BEFORE any resources that depend on it:
+
+   ensure djv_discord
+
+4. Example server.cfg order:
+
+   ensure djv_discord
+   ensure your_custom_script
+   ensure another_script
+
+5. Save server.cfg
+
+STEP 4: START THE RESOURCE
+---------------------------
+1. Start your FiveM server
+2. Check the console for:
+   [DJV_DISCORD] Discord Name Fetcher started successfully!
+   [DJV_DISCORD] Bot token configured. Discord names will be fetched from API.
+
+If you see a warning about token not configured, go back to Step 2.
+
+STEP 5: TEST IT
+---------------
+Option 1: Use the test command
+1. Copy TEST_COMMAND.lua content to your server/main.lua temporarily
+2. Restart the resource
+3. Join your server with Discord linked to FiveM
+4. Type in chat: /testdiscord
+5. You should see your Discord ID and name in chat
+
+Option 2: Use with your own script
+1. Add the export call to your script (see README.md for examples)
+2. Restart your script
+3. Test the functionality in your script
+
+TROUBLESHOOTING
+---------------
+Problem: "Bot token not configured" warning
+Solution: Make sure you copied the ENTIRE token from Discord Developer Portal
+
+Problem: Names not showing
+Solution:
+- Make sure players have Discord linked to FiveM
+- Enable Config.Debug = true in config.lua to see errors
+- Check server console for error messages
+
+Problem: "Failed to fetch Discord name. Status: 401"
+Solution: Your bot token is invalid, get a new one from Discord Developer Portal
+
+Problem: "Failed to fetch Discord name. Status: 429"
+Solution: Too many API requests, increase Config.CacheExpiry in config.lua
+
+NOTES
+-----
+- The bot doesn't need to be invited to your Discord server
+- The token is private and stays on your server
+- Players MUST have Discord linked to their FiveM account
+- Caching reduces API calls and improves performance
+
+For support, contact: DJV SCRIPTS|Dejvøxツ
